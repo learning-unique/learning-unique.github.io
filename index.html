@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearningUnique Educational Portal</title>
+
+<style>
+* { box-sizing: border-box; font-family: var(--font, 'Times New Roman', serif); }
+body { margin:0; background:var(--bg,#000); color:#fff; }
+
+header { background:#111; padding:15px 30px; display:flex; justify-content:space-between; align-items:center; }
+.logo { font-size:20px; font-weight:bold; }
+nav span { margin:0 10px; cursor:pointer; opacity:.8; }
+nav span:hover { opacity:1; }
+
+#loading { position:fixed; inset:0; background:black; display:flex; align-items:center; justify-content:center; font-size:24px; z-index:20; }
+#loginBox { position:fixed; inset:0; background:black; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:10; }
+
+.container { display:flex; flex-direction:column; align-items:center; justify-content:center; height:calc(100vh - 80px); }
+.hidden { display:none; }
+
+.card { background:#111; padding:20px; border-radius:10px; margin-top:20px; width:350px; }
+button { padding:10px 15px; border:none; background:#222; color:#fff; cursor:pointer; }
+button:hover { background:#444; }
+input { padding:10px; margin:5px; border:none; border-radius:5px; }
+
+</style>
+</head>
+<body>
+
+<div id="loading">Loading LearningUnique...</div>
+
+<div id="loginBox" class="hidden">
+  <h2>Student Login</h2>
+  <input placeholder="Student ID">
+  <input placeholder="Password" type="password">
+  <button onclick="enterSite()">Login</button>
+</div>
+
+<header class="hidden" id="mainHeader">
+  <div class="logo">🎓 LearningUnique District</div>
+  <nav>
+    <span onclick="showHome()">Home</span>
+    <span onclick="showDashboard()">Dashboard</span>
+    <span onclick="showGrades()">Grades</span>
+    <span onclick="toggleSettings()">Settings</span>
+  </nav>
+</header>
+
+<div class="container hidden" id="homePage">
+  <h1>Academic Resource Center</h1>
+  <input id="searchInput" placeholder="Search academic materials...">
+  <button onclick="search()">Search</button>
+  <button onclick="goGames()">Student Resources</button>
+</div>
+
+<div id="dashboard" class="hidden">
+  <h2>Student Dashboard</h2>
+  <div class="card">GPA: 3.8</div>
+  <div class="card">Math Progress: 92%</div>
+  <div class="card">College Fund Status: Eligible</div>
+</div>
+
+<div id="grades" class="hidden">
+  <h2>Gradebook</h2>
+  <div class="card">Algebra II: A</div>
+  <div class="card">Geometry: A-</div>
+  <div class="card">English: B+</div>
+</div>
+
+<div id="settingsPanel" class="hidden" style="position:fixed; left:20px; top:80px; background:#111; padding:15px;">
+  <h3>Settings</h3>
+  <input id="bgInput" placeholder="Background color">
+  <select id="fontSelect">
+    <option>Times New Roman</option>
+    <option>Arial</option>
+  </select>
+  <button onclick="saveSettings()">Save</button>
+</div>
+
+<script>
+let settings = {
+  bg: localStorage.getItem("bg") || "#000",
+  font: localStorage.getItem("font") || "Times New Roman"
+};
+
+function init() {
+  setTimeout(()=>{
+    document.getElementById("loading").style.display="none";
+    document.getElementById("loginBox").classList.remove("hidden");
+  },1500);
+}
+
+function enterSite() {
+  document.getElementById("loginBox").style.display="none";
+  document.getElementById("mainHeader").classList.remove("hidden");
+  showHome();
+}
+
+function hideAll(){
+  document.getElementById("homePage").classList.add("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("grades").classList.add("hidden");
+}
+
+function showHome(){ hideAll(); document.getElementById("homePage").classList.remove("hidden"); }
+function showDashboard(){ hideAll(); document.getElementById("dashboard").classList.remove("hidden"); }
+function showGrades(){ hideAll(); document.getElementById("grades").classList.remove("hidden"); }
+
+function toggleSettings(){
+  let p=document.getElementById("settingsPanel");
+  p.style.display = p.style.display==='block'?'none':'block';
+}
+
+function saveSettings(){
+  settings.bg=document.getElementById("bgInput").value;
+  settings.font=document.getElementById("fontSelect").value;
+  localStorage.setItem("bg",settings.bg);
+  localStorage.setItem("font",settings.font);
+  document.body.style.background=settings.bg;
+  document.body.style.fontFamily=settings.font;
+}
+
+function search(){
+  let q=document.getElementById("searchInput").value;
+  window.location.href="https://duckduckgo.com/?q="+encodeURIComponent(q);
+}
+
+function goGames(){
+  window.location.href="https://duckduckgo.com/?q=dubdoo.com";
+}
+
+init();
+</script>
+
+</body>
+</html>
